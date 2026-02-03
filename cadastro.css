@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syncopate:wght@700&display=swap');
+
+:root {
+    /* --- PALETA CLEAN PREMIUM --- */
+    --emerald-primary: #16a34a;
+    --emerald-glow: #22c55e;
+    --emerald-light: #f0fdf4;
+    --bg-main: #ffffff; /* Branco Predominante */
+    --bg-secondary: #f8fafc;
+    --slate-900: #0f172a;
+    --slate-600: #475569;
+    --slate-400: #94a3b8;
+    --slate-200: #e2e8f0;
+    
+    /* --- ELEVAÇÃO E VIDRO --- */
+    --white: #ffffff;
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --shadow-strong: 0 20px 50px rgba(22, 163, 74, 0.1);
+    --border-glass: rgba(226, 232, 240, 0.8);
+    
+    /* --- TIMING --- */
+    --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    --radius: 20px;
+}
+
+/* --- FUNDAÇÃO --- */
+body {
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(at 0% 0%, var(--emerald-light) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, var(--bg-secondary) 0px, transparent 50%);
+    color: var(--slate-900);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* --- CARD DE AUTENTICAÇÃO (SISTEMA DE CAMADAS) --- */
+.auth-card {
+    display: none;
+    width: 100%;
+    max-width: 480px;
+    background: var(--white);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    padding: 3.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 10;
+}
+
+.auth-card.active {
+    display: block;
+    animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- EFEITO DE FOCO NO TÍTULO --- */
+.highlight-text {
+    font-family: 'Syncopate', sans-serif;
+    color: var(--slate-900);
+    background: linear-gradient(90deg, var(--slate-900), var(--emerald-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+/* --- INPUTS MODERNOS (SOFT MINIMALISM) --- */
+.input-group { margin-bottom: 1.8rem; position: relative; }
+
+.input-group label {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--slate-600);
+    margin-bottom: 0.6rem;
+    display: block;
+    transition: var(--transition);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--slate-200);
+    border-radius: 14px;
+    font-size: 1rem;
+    color: var(--slate-900);
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    outline: none;
+    background: var(--white);
+    border-color: var(--emerald-primary);
+    box-shadow: 0 0 0 4px var(--emerald-light);
+    transform: translateY(-2px);
+}
+
+/* --- BOTÃO DE ALTA PERFORMANCE --- */
+.btn-save {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--slate-900); /* Dark Mode no botão para contraste */
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-save:hover {
+    background: var(--emerald-primary);
+    box-shadow: var(--shadow-strong);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* --- GRID DE PLANOS (DESIGN DE MATRIZ) --- */
+.plan-selection { max-width: 1100px; }
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.pricing-item {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--slate-200);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.pricing-item.featured {
+    border: 2px solid var(--emerald-primary);
+    position: relative;
+    background: linear-gradient(180deg, var(--white) 0%, var(--emerald-light) 100%);
+}
+
+.pricing-item.featured::before {
+    content: 'MAIS ESCOLHIDO';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--emerald-primary);
+    color: white;
+    padding: 4px 15px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    border-radius: 20px;
+}
+
+.price-display {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 1.5rem 0;
+    color: var(--slate-900);
+}
+
+.price-display span { font-size: 1rem; color: var(--slate-400); }
+
+/* --- ANIMAÇÕES DE ENTRADA --- */
+@keyframes reveal {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .auth-card { padding: 2rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+}

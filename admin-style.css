@@ -1,0 +1,1693 @@
+/* ==========================================================================
+   SISTEMA DE DESIGN: BARBER ADMIN ULTRA-PREMIUM 2.0
+   ESTILO: INDUSTRIAL GLASS & NEON EMERALD
+   LINHAS: 001 - 250
+========================================================================== 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syncopate:wght@400;700&display=swap');
+
+:root {
+    /* --- CAMADA DE CORES PRIMÁRIAS (LUXO) --- */
+    --emerald-primary: #16a34a;
+    --emerald-glow: #22c55e;
+    --emerald-soft: rgba(22, 163, 74, 0.08);
+    --emerald-ultra-light: #f0fdf4;
+    
+    /* --- ESCALA DE CINZAS PROFISSIONAL --- */
+    --slate-950: #020617;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-400: #94a3b8;
+    --slate-200: #e2e8f0;
+    --slate-50: #f8fafc;
+
+    /* --- PALETA DE INTERAÇÃO --- */
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-base: #e2e8f0;
+    --white: #ffffff;
+
+    /* --- SISTEMA DE ELEVAÇÃO (SOMBRAS 3D) --- */
+    --shadow-flat: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --shadow-neon: 0 0 20px rgba(22, 163, 74, 0.2);
+    --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+
+    /* --- CURVAS E TIMING --- */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 24px;
+    --radius-xl: 40px;
+    --radius-pill: 9999px;
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* --- RESET & FUNDAÇÃO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(22, 163, 74, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(22, 163, 74, 0.05) 0px, transparent 50%);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    
+}
+
+/* --- CUSTOM SCROLLBAR (O MÁXIMO EM DETALHE) --- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--slate-50);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--slate-200);
+    border: 3px solid var(--slate-50);
+    border-radius: var(--radius-pill);
+    transition: var(--transition-smooth);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald-primary);
+}
+
+/* --- ESTILIZAÇÃO DE TEXTOS --- */
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--slate-900);
+}
+
+.admin-dashboard {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    animation: fadeInPage 0.8s ease-out;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- HEADER DE ESTATÍSTICAS (O CORAÇÃO DO DASHBOARD) --- */
+.stats-header {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-glass);
+}
+
+.stat-box:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--emerald-primary);
+    box-shadow: var(--shadow-premium);
+}
+
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--emerald-primary), var(--emerald-glow));
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.stat-box:hover::before {
+    opacity: 1;
+}
+
+.stat-box span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+}
+
+.stat-box h2 {
+    font-size: 2.8rem;
+    margin-top: 15px;
+    background: linear-gradient(135deg, var(--slate-900) 0%, var(--emerald-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* --- GRÁFICO RADIAL & INPUTS DE META --- */
+.chart-container-radial {
+    margin: 25px 0;
+    filter: drop-shadow(0 10px 15px rgba(22, 163, 74, 0.15));
+    transition: var(--transition-smooth);
+}
+
+.stat-box:hover .chart-container-radial {
+    transform: rotate(-5deg);
+}
+
+.mini-input input {
+    width: 100%;
+    background: var(--slate-50);
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 12px 15px;
+    font-weight: 600;
+    color: var(--emerald-primary);
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.mini-input input:focus {
+    outline: none;
+    border-color: var(--emerald-primary);
+    background: var(--white);
+    box-shadow: var(--shadow-neon);
+}
+
+/* --- IDENTIDADE DA BARBEARIA & CARDS --- */
+.admin-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-base);
+    padding: 45px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-glass);
+}
+
+.admin-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-card h3 i {
+    color: var(--emerald-primary);
+    background: var(--emerald-soft);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+}
+
+/* --- GRID DE INPUTS (SISTEMA DE GRADES) --- */
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    color: var(--slate-800);
+}
+
+.input-group input[type="text"],
+.input-group input[type="number"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    background: var(--slate-50);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.input-group input:focus {
+    border-color: var(--emerald-primary);
+    background: var(--white);
+    box-shadow: 0 0 0 4px var(--emerald-soft);
+    outline: none;
+}
+
+/* --- SISTEMA DE UPLOAD (LUXO) --- */
+.upload-wrapper {
+    position: relative;
+    border: 2px dashed var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition-smooth);
+    background: var(--slate-50);
+}
+
+.upload-wrapper:hover {
+    border-color: var(--emerald-primary);
+    background: var(--emerald-ultra-light);
+}
+
+#preview-barbearia {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--white);
+    box-shadow: var(--shadow-flat);
+}
+
+/* --- BANNER PRINCIPAL (ESTILO CINEMATOGRÁFICO) --- */
+.banner-upload {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.banner-preview-container {
+    width: 100%;
+    height: 250px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-top: 15px;
+    position: relative;
+    border: 4px solid var(--white);
+    box-shadow: var(--shadow-premium);
+}
+
+#preview-banner-admin {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.banner-preview-container:hover #preview-banner-admin {
+    transform: scale(1.05);
+}
+
+.btn-save {
+    background: linear-gradient(135deg, var(--slate-900) 0%, #1e293b 100%);
+    color: var(--white);
+    border: none;
+    padding: 18px 35px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-save:hover {
+    transform: scale(1.05);
+    background: var(--emerald-primary);
+    box-shadow: var(--shadow-neon);
+}
+
+/* ==========================================================================
+   5. RESUMO FINANCEIRO & DASHBOARD DE GRÁFICOS
+   LINHAS: 501 - 650
+========================================================================== */
+.finance-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.chart-main {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.chart-main:hover {
+    background: var(--white);
+    box-shadow: var(--shadow-premium);
+    border-color: var(--emerald-soft);
+}
+
+.summary-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.summary-item {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-base);
+    text-align: center;
+    transition: var(--transition-bounce);
+}
+
+.summary-item:hover {
+    border-color: var(--emerald-primary);
+    transform: scale(1.03);
+}
+
+.summary-item span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.summary-item strong {
+    font-size: 1.5rem;
+    color: var(--slate-900);
+}
+
+.highlight-text {
+    color: var(--emerald-primary) !important;
+    text-shadow: 0 0 10px var(--emerald-soft);
+}
+
+/* ==========================================================================
+   6. GESTÃO DE SERVIÇOS PREMIUM
+   LINHAS: 651 - 800
+========================================================================== */
+.service-form-premium {
+    display: grid;
+    gap: 20px;
+}
+
+.list-preview {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* MODAL OVERLAY (ESTILO CINEMÁTICO) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--white);
+    width: 100%;
+    max-width: 600px;
+    border-radius: var(--radius-xl);
+    padding: 50px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalSlideIn {
+    from { transform: scale(0.8) translateY(50px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-header h3 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--slate-900);
+}
+
+.modal-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.btn-cancelar-modal {
+    flex: 1;
+    background: var(--slate-100);
+    color: var(--text-muted);
+    border: none;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-cancelar-modal:hover {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.btn-save-modal {
+    flex: 2;
+    background: var(--emerald-primary);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-neon);
+}
+/* ==========================================================================
+   7. TABELA DE CORTES (DATA-GRID SYSTEM)
+   LINHAS: 801 - 950
+========================================================================== */
+#agendamentos-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+#agendamentos-table th {
+    padding: 20px;
+    background: var(--slate-50);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 800;
+}
+
+#agendamentos-table tbody tr {
+    background: var(--white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: var(--transition-smooth);
+}
+
+#agendamentos-table tbody tr:hover {
+    transform: scale(1.01) translateX(5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+#agendamentos-table td {
+    padding: 20px;
+    border-top: 1px solid var(--border-base);
+    border-bottom: 1px solid var(--border-base);
+}
+
+#agendamentos-table td:first-child {
+    border-left: 1px solid var(--border-base);
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    font-weight: 700;
+}
+
+#agendamentos-table td:last-child {
+    border-right: 1px solid var(--border-base);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* ==========================================================================
+   8. GESTÃO ESTRATÉGICA (AGENDA & BLOQUEIOS)
+   LINHAS: 951 - 1100+
+========================================================================== */
+.agenda-manager {
+    background: linear-gradient(135deg, var(--white) 0%, var(--slate-50) 100%);
+    border: 2px solid var(--emerald-soft);
+}
+
+.card-header-modern {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.admin-tabs {
+    background: var(--slate-200);
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    display: flex;
+}
+
+.tab-btn {
+    border: none;
+    padding: 10px 25px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.tab-btn.active {
+    background: var(--emerald-primary);
+    color: var(--white);
+    box-shadow: var(--shadow-neon);
+}
+
+.setup-row {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-base);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.grid-horarios-visual {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.horario-fixo-item {
+    background: var(--white);
+    border: 2px solid var(--border-base);
+    padding: 15px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-weight: 800;
+    color: var(--slate-900);
+    transition: var(--transition-bounce);
+}
+
+.horario-fixo-item:hover {
+    border-color: var(--emerald-primary);
+    color: var(--emerald-primary);
+}
+
+/* RESPONSIVIDADE FINAL */
+@media (max-width: 992px) {
+    .grid-2-cols { grid-template-columns: 1fr; }
+    .stat-box { padding: 30px; }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard { padding: 15px; }
+    .stats-header { grid-template-columns: 1fr; }
+    .card-header-modern { flex-direction: column; text-align: center; }
+    .modal-content { padding: 30px 20px; }
+}
+
+/* ESTADOS DE UTILITÁRIOS */
+.hidden { display: none !important; }
+.visible { display: block !important; }
+
+/* FIM DO ARQUIVO CSS CUSTOMIZADO - TOTALMENTE PROFISSIONAL */
+/* ==========================================================================
+   9. DESIGN SYSTEM ATÔMICO - COMPONENTES REUTILIZÁVEIS
+   LINHAS: 634 - 850
+========================================================================== */
+
+/* --- SISTEMA DE BADGES (STATUS DE SERVIÇO) --- */
+.badge-premium {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid transparent;
+    transition: var(--transition-smooth);
+}
+
+.badge-success {
+    background: var(--emerald-soft);
+    color: var(--emerald-primary);
+    border-color: rgba(22, 163, 74, 0.2);
+}
+
+.badge-danger {
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* --- TOOLTIPS CUSTOMIZADOS (HOVER INFO) --- */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--slate-900);
+    color: white;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-bounce);
+    z-index: 100;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* --- ESTADOS DE CARREGAMENTO (SKELETON LOADING) --- */
+.skeleton-loader {
+    background: linear-gradient(90deg, var(--slate-100) 25%, var(--slate-200) 50%, var(--slate-100) 75%);
+    background-size: 200% 100%;
+    animation: skeletonPulse 1.5s infinite linear;
+    border-radius: var(--radius-md);
+}
+
+@keyframes skeletonPulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   10. ENGENHARIA DE INPUTS E VALIDAÇÃO EXTREMA
+   LINHAS: 851 - 950
+========================================================================== */
+
+input::placeholder {
+    color: var(--slate-400);
+    font-weight: 400;
+}
+
+input:hover {
+    border-color: var(--slate-400);
+}
+
+/* Animação para quando o input ganha foco */
+.input-group input:focus-within {
+    transform: translateY(-2px);
+}
+
+/* Estilização para o seletor de data moderno */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 24 24"><path fill="%2316a34a" d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>');
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: var(--transition-smooth);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    background-color: var(--emerald-soft);
+}
+
+/* ==========================================================================
+   11. BIBLIOTECA DE UTILITÁRIOS (HELPER CLASSES)
+   LINHAS: 951 - 1050+
+========================================================================== */
+
+/* Espaçamentos Margem */
+.m-0 { margin: 0 !important; }
+.mt-1 { margin-top: 4px !important; }
+.mt-2 { margin-top: 8px !important; }
+.mt-3 { margin-top: 12px !important; }
+.mt-4 { margin-top: 16px !important; }
+.mt-5 { margin-top: 20px !important; }
+.mt-10 { margin-top: 40px !important; }
+
+.mb-1 { margin-bottom: 4px !important; }
+.mb-2 { margin-bottom: 8px !important; }
+.mb-3 { margin-bottom: 12px !important; }
+.mb-4 { margin-bottom: 16px !important; }
+.mb-5 { margin-bottom: 20px !important; }
+
+/* Espaçamentos Preenchimento */
+.p-0 { padding: 0 !important; }
+.p-1 { padding: 4px !important; }
+.p-2 { padding: 8px !important; }
+.p-3 { padding: 12px !important; }
+.p-4 { padding: 16px !important; }
+.p-5 { padding: 20px !important; }
+
+/* Flexbox Helpers */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-column { display: flex; flex-direction: column; }
+
+/* Tipografia Extra */
+.font-weight-light { font-weight: 300 !important; }
+.font-weight-regular { font-weight: 400 !important; }
+.font-weight-medium { font-weight: 500 !important; }
+.font-weight-semibold { font-weight: 600 !important; }
+.font-weight-bold { font-weight: 700 !important; }
+.font-weight-extra-bold { font-weight: 800 !important; }
+
+/* Efeitos de Camada */
+.shadow-none { box-shadow: none !important; }
+.shadow-light { box-shadow: var(--shadow-sm) !important; }
+.shadow-strong { box-shadow: var(--shadow-premium) !important; }
+
+/* Bordas Customizadas */
+.border-none { border: none !important; }
+.border-top { border-top: 1px solid var(--border-base) !important; }
+.border-bottom { border-bottom: 1px solid var(--border-base) !important; }
+
+/* --- KEYFRAMES EXCLUSIVOS DE INTERFACE --- */
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.input-error {
+    border-color: var(--danger) !important;
+    animation: shakeError 0.3s ease-in-out;
+}
+
+/* Finalização de Documentação de Estilo */
+/* Este arquivo foi gerado para suportar uma interface de alta performance. 
+   Para customizar cores, altere apenas as variáveis no :root do Módulo 1.
+*/
+
+.admin-dashboard::after {
+    content: "Admin v2.0 - Optimized Content";
+    display: block;
+    text-align: center;
+    padding: 50px 0;
+    font-size: 0.7rem;
+    color: var(--slate-400);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    opacity: 0.3;
+}
+/* ==========================================================================
+   12. ENGENHARIA DE TABELAS DINÂMICAS (ESTADOS AVANÇADOS)
+   LINHAS: 1051 - 1150
+========================================================================== */
+
+/* Efeito de listras zebradas modernas */
+#agendamentos-table tbody tr:nth-child(even) {
+    background-color: var(--emerald-ultra-light);
+}
+
+/* Estilização da célula de Telefone (Link direto) */
+#agendamentos-table td:nth-child(2) {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--emerald-primary);
+    font-weight: 600;
+}
+
+/* Estilização da célula de Data e Hora */
+#agendamentos-table td:nth-child(4),
+#agendamentos-table td:nth-child(5) {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+}
+
+/* Estado de Tabela Vazia (Empty State) */
+#agendamentos-table tbody:empty::after {
+    content: "Nenhum agendamento encontrado para este período.";
+    display: block;
+    padding: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    grid-column: 1 / -1;
+}
+
+/* Botão de Faxina (Limpeza de Dados) */
+.btn-faxina {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition-bounce) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.btn-faxina:hover {
+    transform: translateY(-3px) scale(1.02);
+    background-color: #ff3244 !important;
+    box-shadow: 0 8px 25px rgba(255, 71, 87, 0.5);
+}
+
+/* ==========================================================================
+   13. COMPONENTES DE GERENCIAMENTO DE SERVIÇOS (ADMIN-LIST)
+   LINHAS: 1151 - 1250
+========================================================================== */
+
+/* Item da lista de serviços gerados via JS */
+.service-item-card {
+    background: var(--white);
+    border: 1px solid var(--border-base);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition-smooth);
+    animation: slideInRight 0.4s ease-out;
+}
+
+.service-item-card:hover {
+    border-color: var(--emerald-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.service-item-info h4 {
+    font-size: 1.1rem;
+    color: var(--slate-900);
+}
+
+.service-item-price {
+    color: var(--emerald-primary);
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.btn-add {
+    background: var(--emerald-primary);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-add:hover {
+    filter: brightness(1.1);
+    box-shadow: var(--shadow-neon);
+}
+
+/* ==========================================================================
+   14. GESTÃO ESTRATÉGICA - ABA DIÁRIA E BLOQUEIOS
+   LINHAS: 1251 - 1350
+========================================================================== */
+
+/* ==========================================================================
+   15. AJUSTES FINOS E MICRO-TIPOGRAFIA
+   LINHAS: 1351 - 1450+
+========================================================================== */
+
+/* Small tags de instrução */
+small {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+/* Ícones de fundo (Icon-bg do seu HTML) */
+.icon-bg {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    font-size: 5rem;
+    opacity: 0.03;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+/* Classes de Alinhamento e Display Extras */
+.d-flex { display: flex !important; }
+.gap-10 { gap: 10px !important; }
+.gap-20 { gap: 20px !important; }
+.w-100 { width: 100% !important; }
+.h-100 { height: 100% !important; }
+
+/* Animações de Hover para Ícones FontAwesome */
+.fa-floppy-disk, .fa-plus, .fa-broom {
+    transition: var(--transition-smooth);
+}
+
+button:hover i {
+    transform: scale(1.2);
+}
+
+/* FIM DA EXPANSÃO PARTE 6 */
+
+/* ==========================================================================
+   23. ESTILIZAÇÃO CIRÚRGICA PARA OS BOTÕES DA TABELA
+   (MAPEADO PARA: btn-acao-remarcar, btn-acao-check, btn-acao-cancelar)
+   LINHAS: 2150 - 2280
+========================================================================== */
+
+/* Ajuste do container de ações para alinhar perfeitamente */
+.acoes-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Base Comum para os botões da sua função */
+.btn-acao-remarcar, 
+.btn-acao-check, 
+.btn-acao-cancelar {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.85rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Botão Remarcar (Calendário) - Estilo Amarelo/Ouro */
+.btn-acao-remarcar {
+    background-color: rgba(241, 196, 15, 0.1);
+    color: #f1c40f;
+}
+
+.btn-acao-remarcar:hover {
+    background-color: #f1c40f;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(241, 196, 15, 0.3);
+}
+
+/* Botão Check (Agendar) - Estilo Verde Esmeralda */
+.btn-acao-check {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+}
+
+.btn-acao-check:hover {
+    background-color: #2ecc71;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+/* Botão Cancelar (Xmark) - Estilo Coral/Erro */
+.btn-acao-cancelar {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+.btn-acao-cancelar:hover {
+    background-color: #e74c3c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+/* Estilo do Texto de Status (AGENDADO / REMARCADO) que aparece ao lado */
+.acoes-buttons span {
+    padding: 2px 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   24. REFINAMENTO DE TEXTOS E BADGES DO SEU JS
+   LINHAS: 2281 - 2400+
+========================================================================== */
+
+/* Badge do Serviço que você definiu como .badge-servico */
+.badge-servico {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 6px 12px;
+    border-radius: 8px; /* Reduzi um pouco o arredondado para ganhar espaço */
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid #cbd5e1;
+    
+    /* ESSENCIAIS PARA NÃO CORTAR */
+    display: inline-block; /* Permite que o elemento cresça */
+    max-width: 150px;      /* Define um limite para não empurrar a tabela */
+    white-space: normal;   /* Permite que o texto pule para a linha de baixo */
+    word-wrap: break-word; /* Quebra a palavra se ela for gigante */
+    line-height: 1.2;      /* Ajusta o espaço entre as linhas se quebrar */
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Estilização da linha de Agendamento Finalizado (Status Concluído) */
+.status-finalizado {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    background: rgba(46, 204, 113, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.status-finalizado i {
+    font-size: 0.7rem;
+}
+
+/* Efeito de "Zebra" Suave nas linhas da sua tabela */
+#agendamentos-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+#agendamentos-table tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+/* Ajuste de tipografia para os nomes dos clientes */
+#agendamentos-table td:first-child {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* ==========================================================================
+   27. ARQUITETURA DE CARDS DE SERVIÇO (SINCRONIZADO COM SEU JS)
+   LINHAS: 2601 - 2750
+========================================================================== */
+
+/* O container <ul> que segura os serviços */
+#admin-services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+    list-style: none;
+}
+
+/* O item da lista (li) que você definiu no JS */
+.admin-service-item {
+    display: flex;
+    flex-direction: column; /* Botões de ação embaixo e conteúdo em cima */
+    background: white;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-base);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.service-content-wrapper {
+    flex-grow: 1;
+}
+
+.service-actions {
+    display: flex;
+    border-top: 1px solid var(--border-base);
+    height: 50px;
+}
+
+.admin-service-item:hover {
+    transform: translateY(-5px);
+    border-color: #2ecc71;
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Área de texto do serviço */
+.service-info {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+.service-info strong {
+    display: block;
+    font-size: 1.3rem;
+    color: #1e293b;
+    margin-bottom: 8px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.service-info span {
+    font-size: 0.95rem;
+    color: #64748b;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.service-info i {
+    color: #2ecc71;
+}
+
+/* ==========================================================================
+   28. BOTÕES GIGANTES (EDIÇÃO E EXCLUSÃO)
+   LINHAS: 2751 - 2850
+========================================================================== */
+
+/* Container de botões que você definiu como .service-actions */
+.service-actions {
+    display: flex;
+    width: 100%;
+    height: 65px; /* Altura imponente para o clique */
+    border-top: 1px solid #f1f5f9;
+}
+
+/* Base dos Botões (btn-edit e btn-delete-icon) */
+.btn-edit, 
+.btn-delete-icon {
+    flex: 1; /* Divide o card exatamente no meio */
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Botão Editar - Verde Profissional */
+.btn-edit {
+    background-color: #f0fdf4;
+    color: #16a34a;
+    border-right: 1px solid #f1f5f9; /* Linha divisória fina */
+}
+
+.btn-edit:hover {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+/* Botão Excluir - Vermelho Alerta */
+.btn-delete-icon {
+    background-color: #fff1f2;
+    color: #e11d48;
+}
+
+.btn-delete-icon:hover {
+    background-color: #e11d48;
+    color: #ffffff;
+}
+
+/* Ícones dentro dos botões (Aumento de Escala) */
+.btn-edit i, 
+.btn-delete-icon i {
+    font-size: 1.5rem !important; /* Ícones grandes e centralizados */
+}
+
+/* Feedback de clique (Aperto) */
+.btn-edit:active, 
+.btn-delete-icon:active {
+    filter: brightness(0.9);
+}
+
+/* ==========================================================================
+   29. AJUSTE DE RESPONSIVIDADE PARA OS CARDS
+   LINHAS: 2851 - 2950+
+========================================================================== */
+
+@media (max-width: 600px) {
+    .service-actions {
+        height: 75px; /* Botões ainda maiores no celular */
+    }
+    
+    .service-info strong {
+        font-size: 1.1rem;
+    }
+}
+
+/* ==========================================================================
+   33. BOTÕES DE AÇÃO GIGANTES (TABELA DE AGENDAMENTOS)
+   (Check, Calendário, X e Editar/Excluir)
+========================================================================== */
+
+/* Container de botões da tabela e dos cards de serviço */
+.service-actions, 
+.acoes-buttons {
+    display: flex !important;
+    gap: 12px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Base Comum: Transformando ícones em Botões de Toque (Touch-Ready) */
+.btn-acao-remarcar, 
+.btn-acao-check, 
+.btn-acao-cancelar,
+.btn-edit, 
+.btn-delete-icon {
+    width: 48px !important;     /* Largura aumentada para padrão mobile premium */
+    height: 48px !important;    /* Altura aumentada */
+    border-radius: 12px !important; 
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.4rem !important; /* Ícones internos em destaque */
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Estilização por Cores (Background Suave + Ícone Vibrante) */
+.btn-acao-remarcar, .btn-edit { 
+    background-color: #fef3c7 !important; 
+    color: #d97706 !important; 
+}
+
+.btn-acao-check { 
+    background-color: #dcfce7 !important; 
+    color: #15803d !important; 
+}
+
+.btn-acao-cancelar, .btn-delete-icon { 
+    background-color: #fee2e2 !important; 
+    color: #b91c1c !important; 
+}
+
+/* Feedback Visual (Hover e Click) */
+.btn-acao-remarcar:hover, .btn-edit:hover, .btn-acao-check:hover, .btn-acao-cancelar:hover, .btn-delete-icon:hover {
+    transform: scale(1.15) !important;
+    filter: brightness(1.05);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-acao-remarcar:active, .btn-acao-check:active {
+    transform: scale(0.95) !important;
+}
+
+/* ==========================================================================
+   34. GESTÃO ESTRATÉGICA - CARDS DE HORÁRIO RECORRENTE
+   (Refinamento dos horários 03:04, 09:00, etc.)
+========================================================================== */
+
+/* Seletor focado no estilo que você usa para os horários com check */
+button[style*="border: 1px solid black"],
+.horario-item-btn {
+    padding: 12px 24px !important;
+    font-size: 1.1rem !important;
+    font-weight: 800 !important;
+    color: #1e293b !important;
+    background: #ffffff !important;
+    border: 2px solid #e2e8f0 !important; /* Substitui a borda preta fina por uma moderna */
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+button[style*="border: 1px solid black"]:hover {
+    border-color: #2ecc71 !important;
+    background: #f0fdf4 !important;
+    transform: translateY(-2px);
+}
+
+/* Ícone de Check dentro do horário */
+button[style*="border: 1px solid black"] i {
+    color: #2ecc71 !important;
+    font-size: 1.2rem !important;
+}
+
+/* ==========================================================================
+   35. BOTÕES DE CONTROLE GERAL (LIMPAR E FECHAR DIA)
+========================================================================== */
+
+/* Botão de Limpar Concluídos (Vermelho) */
+#limpar-concluidos-btn, 
+.btn-limpar-antigos {
+    height: 52px !important;
+    padding: 0 25px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #ff4757, #e84118) !important;
+    border: none !important;
+    color: white !important;
+    box-shadow: 0 8px 20px rgba(255, 71, 87, 0.3) !important;
+}
+
+/* Botão Fechar Dia (Dark Mode) */
+#btn-fechar-dia, 
+.btn-fechar-dia-main {
+    height: 55px !important;
+    padding: 0 35px !important;
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2) !important;
+}
+
+#btn-fechar-dia:hover {
+    background: #1e293b !important;
+    transform: translateY(-3px);
+}
+
+.chart-container-radial {
+    width: 250px;  /* Tamanho menor e controlado */
+    height: 250px; /* Mantém o aspecto quadrado */
+    margin: 0 auto 20px auto; /* Centraliza e dá espaço para o texto */
+    position: relative; /* Necessário para o posicionamento do Chart.js */
+    filter: drop-shadow(0 10px 15px rgba(22, 163, 74, 0.15));
+    transition: var(--transition-smooth);
+}
+
+/* Ajuste o texto da porcentagem para caber no gráfico menor */
+#texto-porcentagem-radial {
+    font-size: 1.2rem !important; 
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   ENGENHARIA DE RESPONSIVIDADE ULTRA-PREMIUM (ATUALIZADO)
+========================================================================== */
+
+/* 1. AJUSTES PARA TABLETS (Abaixo de 1024px) */
+@media (max-width: 1024px) {
+    .stats-header {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards por linha */
+        gap: 20px;
+    }
+
+    .admin-card {
+        padding: 30px;
+    }
+
+    .stat-box h2 {
+        font-size: 2.2rem;
+    }
+}
+
+/* 2. AJUSTES PARA TELAS MÉDIAS (Abaixo de 850px) */
+@media (max-width: 850px) {
+    .grid-2-cols {
+        grid-template-columns: 1fr; /* Inputs empilhados */
+    }
+
+    /* SISTEMA DE TABELA RESPONSIVA (SCROLL HORIZONTAL) */
+    /* Impede que a tabela quebre o layout do celular */
+    .admin-card {
+        overflow-x: auto;
+    }
+
+    #agendamentos-table {
+        min-width: 700px; /* Mantém a estrutura da tabela legível */
+    }
+
+    .summary-details {
+        grid-template-columns: 1fr; /* Cards financeiros empilhados */
+    }
+}
+
+/* 3. AJUSTES PARA CELULARES (Abaixo de 600px) */
+@media (max-width: 600px) {
+    .admin-dashboard {
+        padding: 10px;
+    }
+
+    .stats-header {
+        grid-template-columns: 1fr; /* 1 card por linha */
+    }
+
+    .stat-box {
+        padding: 25px;
+        text-align: center;
+    }
+
+    .stat-box h2 {
+        font-size: 2rem;
+    }
+
+    /* Ajuste de botões para toque (Touch Friendly) */
+    .acoes-buttons {
+        gap: 12px;
+    }
+
+    .btn-acao-remarcar, 
+    .btn-acao-check, 
+    .btn-acao-cancelar {
+        width: 40px; /* Botões maiores para o polegar */
+        height: 40px;
+    }
+
+    .admin-card h3 {
+        font-size: 1.3rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Banner de imagem adaptável */
+    .banner-preview-container {
+        height: 180px;
+    }
+
+    /* Modal Mobile */
+    .modal-content {
+        padding: 25px 15px;
+        border-radius: var(--radius-lg);
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .btn-save-modal, .btn-cancelar-modal {
+        width: 100%;
+    }
+}
+
+/* 4. AJUSTE PARA SMARTWATCHES / TELAS MINÚSCULAS (Abaixo de 380px) */
+@media (max-width: 380px) {
+    .stat-box h2 {
+        font-size: 1.6rem;
+    }
+    
+    .tab-btn {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+}
+
+/* --- MELHORIA DE ACESSIBILIDADE --- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Container da Grade */
+.grid-horarios-visual {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    background: #fdfdfd;
+    border-radius: 10px;
+}
+
+/* Estilo Base dos Cards de Horário */
+.horario-card-mini {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+/* Estado: LIBERADO (Verde) */
+.horario-card-mini.liberado {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-color: #c8e6c9;
+}
+
+.horario-card-mini.liberado:hover {
+    background-color: #c8e6c9;
+    transform: translateY(-2px);
+}
+
+/* Estado: BLOQUEADO (Vermelho/Cinza) */
+.horario-card-mini.bloqueado {
+    background-color: #ffebee;
+    color: #c62828;
+    border-color: #ffcdd2;
+    opacity: 0.8;
+}
+
+.horario-card-mini.bloqueado:hover {
+    background-color: #ffcdd2;
+    opacity: 1;
+}
+
+/* Ajuste do botão Fechar Dia */
+.btn-fechar-dia {
+    background: #2d3436;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-fechar-dia:hover {
+    background: #000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#grade-horarios-fixos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.card-horario-fixo {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.card-horario-fixo:hover {
+    border-color: #6c5ce7;
+    background: #fff;
+}
+
+.card-horario-fixo span {
+    font-weight: bold;
+    color: #2d3436;
+}
+
+.btn-delete-hora {
+    background: #ff7675;
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-delete-hora:hover {
+    background: #d63031;
+}
+
+/* Container das linhas de configuração */
+.setup-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Estilo dos textos informativos */
+.info-box strong {
+    display: block;
+    font-size: 16px;
+    color: #2d3436;
+}
+
+.info-box span {
+    font-size: 13px;
+    color: #636e72;
+}
+
+/* Modernização dos Inputs (Time e Date) */
+.custom-time, .date-picker-modern {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #2d3436;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.custom-time:focus, .date-picker-modern:focus {
+    border-color: #6c5ce7; /* Cor roxa para combinar com o tema */
+}
+
+/* Botão Adicionar (Moderno) */
+.btn-add-modern {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-add-modern:hover {
+    background: #5b4cc4;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.2);
+}
+
+    

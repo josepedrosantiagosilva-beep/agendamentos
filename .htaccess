@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# 1. Remove a necessidade de digitar .html na URL
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [NC,L]
+
+# 2. Transforma /agendar/NOME em index.html?b=NOME
+# Exemplo: seusite.com/agendar/nk-barber vira index.html?b=nk-barber internamente
+RewriteRule ^agendar/([a-zA-Z0-9_-]+)$ index.html?b=$1 [L,QSA]
